@@ -7,7 +7,7 @@ class Category(models.Model):
     description = models.TextField(blank=True)
 
 class Product(models.Model):
-    name : models.CharField(max_length=255)
+    name = models.CharField(max_length=255)
     price = models.PositiveIntegerField()
     description = models.TextField()
     stock = models.IntegerField(default=0)
