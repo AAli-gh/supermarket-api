@@ -1,0 +1,8 @@
+Watching for file changes with StatReloader
+[20/Oct/2026 13:05:09] "GET / HTTP/1.1" 200 1057
+[20/Oct/2026 13:05:31] "GET /shop/products/ HTTP/1.1" 200 5173
+[20/Oct/2026 13:06:50] "GET / HTTP/1.1" 200 1057
+[20/Oct/2026 13:06:51] "GET /static/frontend/assets/index-DIoV5RCb.js HTTP/1.1" 200 275374
+[20/Oct/2026 13:06:51] "GET /static/frontend/assets/index-CCc5O3de.css HTTP/1.1" 200 35638
+[20/Oct/2026 13:06:51] "GET /shop/categories/ HTTP/1.1" 200 627
+[20/Oct/2026 13:06:51] "GET /shop/products/? HTTP/1.1" 200 5173
