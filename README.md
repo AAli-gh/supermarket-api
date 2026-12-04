@@ -1,6 +1,6 @@
 # سیستم جامع سوپرمارکت آنلاین (Hyper Market Online)
 
-سامانه کامل وب سوپرمارکت آنلاین با بک‌اند Django REST Framework و فرانت‌اند مدرن و واکنش‌گرا (Responsive) پیاده‌سازی شده با React و Tailwind CSS به همراه پشتیبانی کامل از زبان فارسی و چیدمان راست‌به‌چپ (RTL).
+سامانه سوپرمارکت آنلاین با بک‌اند Django REST Framework. پروژه در حال مهاجرت مرحله‌ای به Clean Architecture و فرانت‌اند HTML + Tailwind CSS + Vanilla JavaScript است؛ رابط نهایی فارسی و راست‌به‌چپ (RTL) خواهد بود.
 
 ---
 
@@ -31,10 +31,18 @@
 ## 🛠️ تکنولوژی‌های استفاده‌شده
 
 - **Back-End:** Python 3, Django 4.x, Django REST Framework, Django CORS Headers, SQLite3
-- **Front-End:** React 18, Vite, Tailwind CSS, Lucide React
+- **Front-End فعلی:** React و Vite (در مرحله اول جایگزینی با HTML، Tailwind CSS و Vanilla JavaScript برنامه‌ریزی شده است)
 - **Testing & Verification:** Django Test Framework, Playwright
 
 ---
+
+## وضعیت مهاجرت معماری
+
+- مرحله ۱: استانداردسازی تنظیمات، وابستگی‌ها، مستندات معماری و پاک‌سازی فایل‌های runtime از Git انجام شده است.
+- مرحله ۲: انتقال تدریجی منطق فروشگاه به لایه‌های Domain، Application، Infrastructure و Presentation.
+- مرحله ۳: جایگزینی کامل React با HTML + Tailwind CSS + Vanilla JavaScript.
+
+جزئیات تصمیم‌های معماری در [مستند معماری](docs/ARCHITECTURE.md) آمده است.
 
 ## 🚀 راهنمای نصب و اجرا
 
@@ -44,14 +52,14 @@
 
 ### ۲. نصب وابستگی‌های بک‌اند
 ```bash
-pip install django djangorestframework django-cors-headers pillow
+pip install -r requirements.txt
 ```
 
 ### ۳. اعمال مایگریشن‌ها و ورود داده‌های اولیه (Seed Data)
 ```bash
 python manage.py makemigrations
 python manage.py migrate
-python /home/jules/self_created_tools/seed_data.py
+# داده‌های اولیه در مرحله پیاده‌سازی کاتالوگ اضافه خواهند شد
 ```
 
 ### ۴. ساخت بخش فرانت‌اند (در صورت تغییر کد فرانت)
