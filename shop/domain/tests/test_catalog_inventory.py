@@ -36,9 +36,14 @@ class CatalogProductTests(SimpleTestCase):
         self.assertEqual(product.selling_price.amount, 45_000)
         self.assertEqual(product.unit, UnitOfMeasure.PIECE)
 
-    def test_purchase_cost_cannot_exceed_selling_price(self):
-        with self.assertRaises(ValueError):
-            CatalogProduct(SKU("A-1"), "کالا", 1, Toman(10), Toman(11),
+    def test_catalog_allows_a_loss_leader_price(self):
+        product = CatalogProduct(SKU("A-1"), "کالا", 1, Toman(10), Toman(11),
+                                 DiscountPercent(0), UnitOfMeasure.PIECE)
+        self.assertEqual(product.purchase_cost.amount, 11)
+
+    def test_invalid_price_type_is_rejected(self):
+        with self.assertRaises(TypeError):
+            CatalogProduct(SKU("A-1"), "کالا", 1, 10, Toman(5),
                            DiscountPercent(0), UnitOfMeasure.PIECE)
 
 

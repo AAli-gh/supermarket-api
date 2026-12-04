@@ -21,12 +21,6 @@ class CatalogProduct:
     is_active: bool = True
 
     def __post_init__(self) -> None:
-        if not self.name or not self.name.strip():
-            raise ValueError("Product name cannot be empty.")
-        if isinstance(self.category_id, bool) or not isinstance(self.category_id, int) or self.category_id <= 0:
-            raise ValueError("category_id must be a positive integer.")
-        if self.purchase_cost.amount > self.selling_price.amount:
-            raise ValueError("Purchase cost cannot exceed selling price.")
         if not isinstance(self.sku, SKU):
             raise TypeError("sku must be an SKU value object.")
         if not isinstance(self.selling_price, Toman) or not isinstance(self.purchase_cost, Toman):
@@ -37,3 +31,9 @@ class CatalogProduct:
             raise TypeError("unit must be a UnitOfMeasure.")
         if self.barcode is not None and not isinstance(self.barcode, Barcode):
             raise TypeError("barcode must be a Barcode value object or None.")
+        if not isinstance(self.name, str) or not self.name.strip():
+            raise ValueError("Product name cannot be empty.")
+        if isinstance(self.category_id, bool) or not isinstance(self.category_id, int) or self.category_id <= 0:
+            raise ValueError("category_id must be a positive integer.")
+        if not isinstance(self.is_active, bool):
+            raise TypeError("is_active must be a boolean.")
