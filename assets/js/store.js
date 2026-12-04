@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const toman=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
 const products=[
 {id:1,name:'شیر پرچرب تازه ۱ لیتری',cat:'لبنیات',price:38500,old:42000,discount:8,rating:'۴.۸',image:'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=700&auto=format&fit=crop&q=85',desc:'شیر تازه و باکیفیت، مناسب مصرف روزانه خانواده.'},
-{id:2,name:'توت‌فرنگی تازه بسته ۵۰۰ گرمی',cat:'میوه و سبزیجات',price:89000,old:99000,discount:10,rating:'۴.۹',image:'https://images.unsplash.com/photo- strawberries',desc:'توت‌فرنگی تازه و خوش‌عطر با بسته‌بندی بهداشتی.'},
+{id:2,name:'توت‌فرنگی تازه بسته ۵۰۰ گرمی',cat:'میوه و سبزیجات',price:89000,old:99000,discount:10,rating:'۴.۹',image:'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=700&auto=format&fit=crop&q=85',desc:'توت‌فرنگی تازه و خوش‌عطر با بسته‌بندی بهداشتی.'},
 {id:3,name:'نان تست سبوس‌دار',cat:'نان و صبحانه',price:52000,old:0,discount:0,rating:'۴.۶',image:'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=700&auto=format&fit=crop&q=85',desc:'نان تست نرم و تازه، مناسب صبحانه و میان‌وعده.'},
 {id:4,name:'آب پرتقال طبیعی ۱ لیتری',cat:'نوشیدنی',price:76000,old:85000,discount:11,rating:'۴.۷',image:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700&auto=format&fit=crop&q=85',desc:'نوشیدنی خوش‌طعم با طعم طبیعی پرتقال.'},
 {id:5,name:'پنیر سفید صبحانه ۴۰۰ گرم',cat:'لبنیات',price:69500,old:0,discount:0,rating:'۴.۸',image:'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=700&auto=format&fit=crop&q=85',desc:'پنیر سفید با بافت لطیف و طعم متعادل.'},
@@ -14,7 +14,7 @@ const products=[
 {id:11,name:'عسل طبیعی ۵۰۰ گرم',cat:'خواربار',price:245000,old:275000,discount:11,rating:'۴.۹',image:'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=700&auto=format&fit=crop&q=85',desc:'عسل خوش‌طعم مناسب صبحانه و شیرین‌کردن نوشیدنی.'},
 {id:12,name:'خیار تازه یک کیلو',cat:'میوه و سبزیجات',price:32000,old:0,discount:0,rating:'۴.۶',image:'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=700&auto=format&fit=crop&q=85',desc:'خیار تازه و ترد برای سالاد و مصرف روزانه.'}
 ];
-const cats=[['همه محصولات','https://images.unsplash.com/photo-1542838132-92c53300491e?w=200'],['میوه و سبزیجات','https://images.unsplash.com/photo-149 ─'],['لبنیات','https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=300'],['نوشیدنی','https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300'],['نان و صبحانه','https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300'],['تنقلات','https://images.unsplash.com/photo-1621939514649-280e2aa2f2c2?w=300']];
+const cats=[['همه محصولات','https://images.unsplash.com/photo-1542838132-92c53300491e?w=200'],['میوه و سبزیجات','https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&auto=format&fit=crop&q=80'],['لبنیات','https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=300'],['نوشیدنی','https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300'],['نان و صبحانه','https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300'],['تنقلات','https://images.unsplash.com/photo-1621939514649-280e2aa2f2c2?w=300']];
 let activeCat='همه محصولات',query='',sort='popular',cart=JSON.parse(localStorage.getItem('hm_cart')||'[]'),wish=JSON.parse(localStorage.getItem('hm_wish')||'[]');
 function save(){localStorage.setItem('hm_cart',JSON.stringify(cart));localStorage.setItem('hm_wish',JSON.stringify(wish));}
 function price(p){return p.old?Math.round(p.price):p.price}
